@@ -53,18 +53,33 @@ Access is set **per chat** (not per contact) by the owner, in the chat's ⋯ men
 | Find a WhatsApp chat or group by name | `list_conversations` |
 | Read messages | `get_messages`: oldest first; page with the cursor until done |
 | Attachments | `list_media`, then `get_media_text` |
-| Original file bytes | `get_media_image` / `get_media_file`: base64 chunks; pass `next_offset` back until it is null |
+| Media still without text | `media_status`: voice notes and videos in your chats from the last 7 days with no text yet, with reasons |
+| Original file | `get_media_image` / `get_media_file` with `as_link: true`: a private link that expires in 1 hour (best for videos). Without it: base64 in ~1 MB chunks; pass `next_offset` back until it is null |
 
-What `get_media_text` returns:
+**Text first.** For any voice note or video, read `get_media_text` before touching the file. It
+returns:
 - PDFs, Word and PowerPoint text
 - voice-note transcripts (original language plus English)
-- for videos up to 15 MB, a speech transcript plus a short description of what's on screen
+- for videos up to 200 MB, a speech transcript plus a timestamped, step-by-step account of what
+  happens on screen ("00:12 opens Purchasing → 00:20 clicks Approve → error appears"), with key
+  on-screen text and error messages
 
-It pages with `next_start`.
+It pages with `next_start`. Images get no text description: open them with `get_media_image`.
+
+Every media item in `get_messages` and `list_media` has `text_status` (ready / processing /
+failed) and `text_reason`. A result marked partial means the AI service declined a word-for-word
+transcript and only a description or summary was stored. Videos over 200 MB say "too large to
+read".
 
 If a voice note's status says it couldn't be saved, it is gone from WhatsApp. Say so and suggest
-asking the sender to resend it. A missing transcript can also mean transcription is paused or the
-chat is muted; report the reason the tool gives instead of guessing.
+asking the sender to resend it. Check `media_status` before a digest or summary, and report any
+failures with their reason instead of writing "[Voice message]". Never ask the owner to forward
+files by hand.
+
+Signed links from `as_link` are private and short-lived: use them only for your own reading, and
+never paste them into a message, email, ticket or document. Stored files are deleted after 90
+days; transcripts and descriptions stay, so "file deleted after 90 days" is expected for old
+media.
 
 `need_summary`, `asks` and suggested tasks are AI guesses. Check them against the real messages
 before relying on them, and cite message times when summarising.
@@ -116,7 +131,7 @@ language and keep WhatsApp replies short.
 ## 6. When a tool reports a problem
 
 - Show the owner the error text. Never invent what the data "probably" said.
-- If a tool you expect is missing (for example, newer draft, video or email tools), the client
+- If a tool you expect is missing (for example, `media_status` or newer draft, video or email tools), the client
   has an old tool list cached. Ask the owner to refresh or re-add the connector after a NetivOS
   publish.
 - Never ask for, print or store passwords, API keys or tokens.
