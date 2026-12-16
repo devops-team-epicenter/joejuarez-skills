@@ -1,0 +1,129 @@
+---
+name: netivos-connector
+description: >
+  How to use the NetivOS MCP connector safely: reading the owner's inbox (WhatsApp, email,
+  Slack, meetings), attachments and voice/video transcripts, per-chat agent access levels,
+  drafts versus real sends, labels, tasks and contacts. Use whenever a NetivOS tool is
+  available or the user mentions NetivOS, their NetivOS inbox, drafts, or replying to a
+  chat through an agent.
+---
+
+# Using the NetivOS connector
+
+NetivOS is a work inbox and task app. It pulls in WhatsApp chats and groups, email, Slack and
+meeting notes, and keeps tasks, people, clients and projects. Its MCP connector lets an AI agent
+(Claude, ChatGPT, Amp or any MCP client) act **as the owner, on the owner's own data only**.
+
+Connect with the connector URL your NetivOS workspace gives you (an `…/functions/v1/mcp`
+endpoint). Sign-in is OAuth with a NetivOS account; there is no API key to paste.
+
+The rules below exist because these tools act in the owner's name: a wrong send reaches a real
+person and can't be unsent once the undo window has passed. When in doubt, draft and ask.
+
+## 1. Access: what the agent can see
+
+Access is set **per chat** (not per contact) by the owner, in the chat's ⋯ menu → AI agents:
+
+| Level | Agent can read | Agent can send |
+|---|---|---|
+| Off (default) | No: the chat looks like "not found" | No |
+| Read only | Yes | No (replies become drafts) |
+| Read & send | Yes | Yes, WhatsApp and email only, within limits |
+
+- "Not found" for a chat the owner mentioned almost always means it is Off. Don't keep searching
+  or guessing: name the chat and ask the owner to switch it on.
+- Slack and meeting chats can only be Off or Read only.
+- Each email thread is its own chat with its own setting; one thread being on says nothing about
+  that person's other threads.
+- A WhatsApp number may exist as a separate chat that isn't linked to the contact (different name
+  spelling). Search by name and by number before concluding it is missing.
+
+## 2. Inbox states
+
+`needs` (Needs you) · `later` · `waiting` · `fyi` · `done` · `hidden`.
+"Hidden" is noise filtered out by the owner's rules; leave it out unless asked.
+
+## 3. Reading
+
+| Goal | Tool |
+|---|---|
+| What needs the owner now | `inbox_list` (Needs you by default) |
+| Find something across sources | `inbox_search` |
+| One conversation with context | `inbox_get_conversation` (page back with `before`) |
+| Find a WhatsApp chat or group by name | `list_conversations` |
+| Read messages | `get_messages`: oldest first; page with the cursor until done |
+| Attachments | `list_media`, then `get_media_text` |
+| Original file bytes | `get_media_image` / `get_media_file`: base64 chunks; pass `next_offset` back until it is null |
+
+What `get_media_text` returns:
+- PDFs, Word and PowerPoint text
+- voice-note transcripts (original language plus English)
+- for videos up to 15 MB, a speech transcript plus a short description of what's on screen
+
+It pages with `next_start`.
+
+If a voice note's status says it couldn't be saved, it is gone from WhatsApp. Say so and suggest
+asking the sender to resend it. A missing transcript can also mean transcription is paused or the
+chat is muted; report the reason the tool gives instead of guessing.
+
+`need_summary`, `asks` and suggested tasks are AI guesses. Check them against the real messages
+before relying on them, and cite message times when summarising.
+
+## 4. Writing (safe actions)
+
+- **Inbox:** `inbox_set_state`, `inbox_file_conversation`, `inbox_link_contact`,
+  `inbox_add_suggested_task`.
+- **Labels:** `list_labels`, `apply_label`, `remove_label`. A label on a contact also counts for
+  that contact's direct chats, never for groups.
+- **Tasks:** `list_open_steps`, `get_step`, `create_step`, `update_step`, `complete_step`,
+  `assign_step`. Tasks reach Linear or Trello only with `push_to_tracker: true`.
+- **Waiting-on:** `list_waiting_on`, `create_waiting_on`, `resolve_waiting_on`.
+- **Directory:** `find_person`, `get_person`, `list_people`, `list_clients`, `list_projects`,
+  `create_person`, `update_person`, `add_person_to_project`, `create_project`.
+- **Goals and capture:** `list_goals`, `capture_to_focus`.
+
+**Search before creating.** Use `find_person` before `create_person`, and `list_open_steps`
+before `create_step`. Duplicates are hard for the owner to clean up.
+
+## 5. Drafts and sending
+
+1. **Draft by default.** `inbox_save_draft_reply` saves a draft; a chat can hold several. On
+   WhatsApp, pass `reply_to_message_id` to make it a quote-reply to that message, which reads
+   better in busy groups. On email it is ignored: replies always answer the latest message.
+2. **Sending.** `inbox_send_reply` really sends only when all of these hold:
+   - the owner turned on agent sending (Settings → Assistant);
+   - that chat is set to Read & send;
+   - the send is within the limits (about 30 a day and 6 per chat per hour, counted across
+     WhatsApp and email together).
+
+   The message then waits in a short undo window. Check it with `inbox_get_send_status`.
+3. **Email specifics.** The reply goes into the existing thread, as plain text, to everyone on
+   the latest message minus the owner. You cannot add or change recipients, CC or BCC, change
+   the subject, or attach files. No signature is added. Body limit 20,000 characters
+   (WhatsApp: 4,000).
+4. **Otherwise** it saves a draft and returns `sent: false` with a reason. **Don't retry.** Tell
+   the owner the reason and leave the draft for them.
+5. `inbox_list_drafts` lists drafts. `inbox_delete_draft` permanently deletes one, and it can't
+   be undone. Only delete drafts you made or that the owner asked you to remove. After a
+   successful send, delete the matching draft so it isn't sent twice.
+6. Nothing else sends WhatsApp, email or Slack, notifies anyone or deletes data. The only
+   deletions are one label link and one draft.
+
+**Before sending:** show the owner the exact text, the chat and (for email) who will receive it,
+and wait for their OK unless they clearly told you to send that message. Match the chat's
+language and keep WhatsApp replies short.
+
+## 6. When a tool reports a problem
+
+- Show the owner the error text. Never invent what the data "probably" said.
+- If a tool you expect is missing (for example, newer draft, video or email tools), the client
+  has an old tool list cached. Ask the owner to refresh or re-add the connector after a NetivOS
+  publish.
+- Never ask for, print or store passwords, API keys or tokens.
+
+## 7. A good first run
+
+1. `inbox_list` → group what needs the owner by chat.
+2. For each chat: one line on what they want, with the message time.
+3. Suggest one next step per chat: reply (offer a draft), Later, Done, or create a task.
+4. Do only what the owner approves: drafts first, sends only in Read & send chats.
