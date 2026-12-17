@@ -133,14 +133,16 @@ changes the original.
 | Tool | What you get |
 |---|---|
 | `inbox_get_conversation` | `body` (original), `lang` and `translation_en`; the readable text shows the English on an `(EN)` line |
-| `get_messages` | `body` and `translation_en` in the structured result; the readable text usually shows only the original |
+| `get_messages` | `body` and `translation_en`; the readable text shows the English on an `(EN)` line under the original (connector 0.8.2 and later) |
 | `inbox_search` | Matches the Hebrew, the English and voice-note transcripts, so search in either language |
 
 **What NetivOS translates**
 
-- Incoming WhatsApp messages and email, once translation is on for that account.
-- iPhone SMS, Slack, meeting notes and muted chats, in workspaces where that update is released.
+- Once translation is on for the account: incoming text containing any Hebrew, mixed Hebrew/English
+  included, from WhatsApp, email, iPhone SMS and Slack. Muted and hidden chats count too.
+- Not meeting notes, and not voice notes or videos in muted chats.
 - Not text the owner wrote, and usually not messages from before translation was turned on.
+- Direct chats are translated before groups, and groups before muted or hidden chats.
 
 These limits apply to NetivOS's own translation, not to you: the default rule above still covers
 every Hebrew message you can read.
