@@ -112,8 +112,13 @@ Other actions (state, labels, filing, tasks, linking a contact) work on SMS chat
 
 ### Hebrew translation (`translation_en`)
 
-NetivOS can translate incoming Hebrew messages to English. It adds the English beside the message
-and never changes the original.
+**Default rule: give the owner English for every Hebrew message, whatever its type** (WhatsApp,
+email, iPhone SMS, Slack, meeting notes, voice-note transcripts). Don't wait to be asked. Use
+`translation_en` when it is there; when it isn't, translate `body` or `transcript` yourself. Skip
+this only if the owner asks for the Hebrew.
+
+NetivOS also translates incoming Hebrew itself. It adds the English beside the message and never
+changes the original.
 
 **How it works**
 
@@ -131,12 +136,14 @@ and never changes the original.
 | `get_messages` | `body` and `translation_en` in the structured result; the readable text usually shows only the original |
 | `inbox_search` | Matches the Hebrew, the English and voice-note transcripts, so search in either language |
 
-**What is covered**
+**What NetivOS translates**
 
-- Incoming WhatsApp messages and email. Muted chats are skipped, and so are Slack messages and
-  text the owner wrote.
-- iPhone SMS, in workspaces where SMS translation has been released.
-- Only messages received after the owner turned translation on, unless they also ran the backfill.
+- Incoming WhatsApp messages and email, once translation is on for that account.
+- iPhone SMS, Slack, meeting notes and muted chats, in workspaces where that update is released.
+- Not text the owner wrote, and usually not messages from before translation was turned on.
+
+These limits apply to NetivOS's own translation, not to you: the default rule above still covers
+every Hebrew message you can read.
 
 **How to use it**
 
@@ -146,11 +153,11 @@ and never changes the original.
 - For legal, medical or money matters, tell the owner the English is a machine translation.
 - If you draft a reply, use the language the person wrote in, not the language of the translation.
 
-**If `translation_en` is empty** on a Hebrew message, it may still be processing, the chat may be
-muted or not covered, translation may be off, or the monthly limit (3,000 items by default) may be
-used up. Translate it yourself from `body`, say that you did, and don't wait or call the tool
-repeatedly. The connector cannot start a translation or change these settings: the owner does that
-in NetivOS, with Translate on the message or in Focus settings.
+**If `translation_en` is empty** on a Hebrew message, translate it yourself straight away and mark
+it as your translation. Don't wait, retry the tool or ask permission first. It may still be
+processing, not covered, or past the monthly limit (3,000 items by default). If many recent
+messages have no English, tell the owner once, so they can check translation in Focus settings;
+the connector can't change that setting.
 
 ## 4. Writing (safe actions)
 
