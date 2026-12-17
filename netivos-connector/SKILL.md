@@ -220,3 +220,44 @@ language and keep WhatsApp replies short.
 2. For each chat: one line on what they want, with the message time.
 3. Suggest one next step per chat: reply (offer a draft; for SMS, text to send from the phone), Later, Done, or create a task.
 4. Do only what the owner approves: drafts first, sends only in Read & send chats.
+
+## 8. What the owner can do with SMS and Hebrew
+
+Use this when the owner asks what is possible, or to suggest a next step.
+
+### Ask an agent
+
+| Goal | Example request |
+|---|---|
+| Catch up on texts | "What texts came in today?" |
+| Find a text | "Find the text about the delivery" (Hebrew or English words both work) |
+| Understand Hebrew | "What does this message say in English?" |
+| Summarise a Hebrew chat or group | "Summarise this group in English and list what I need to do" |
+| Turn a text into work | "Make a task from this text, due Sunday" |
+| Track a promise | "Add a waiting-on: they said they'd call back" |
+| Organise | "Label this text", "Link this number to a contact", "Mark it done" |
+| Reply in Hebrew on WhatsApp or email | "Draft a reply in Hebrew and show me the English too" |
+| Reply to a text | "Write me a Hebrew reply to this text": the agent writes it, the owner sends it from the iPhone |
+
+For texts, the owner must first switch the sender's chat to Read only (chat ⋯ menu → AI agents).
+Always show the English meaning of a Hebrew draft, so the owner knows what is being sent.
+
+### Do in the NetivOS app
+
+- **Set up texts:** Settings → Sources & rules → iPhone SMS. Create the token, then follow the
+  Shortcut steps on the card. Send test checks the connection, and the switch pauses it.
+- **See texts only:** Inbox → Filter → Source → SMS.
+- **Read in English:** Hebrew messages show the English with the original kept beside it.
+- **Translate one message:** use Translate on the message.
+- **Translate older messages:** "Translate my last 30 days" in Focus settings → General → Inbox
+  translations. This counts toward the monthly limit.
+- **Change translation:** the on/off switch and "Show English translations" are in the same place.
+- **Send in Hebrew:** in WhatsApp and email, write in English, turn on Send in Hebrew, check the
+  Hebrew preview, then send.
+
+### Not possible
+
+- Sending or drafting a text from NetivOS or through an agent.
+- Seeing older texts, texts the owner sent, or photos and voice messages sent by text.
+- Finding login codes: they are discarded before saving.
+- Automatic translation of meeting notes, or of voice notes and videos in muted chats.
