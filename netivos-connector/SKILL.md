@@ -177,6 +177,30 @@ the connector can't change that setting.
 **Search before creating.** Use `find_person` before `create_person`, and `list_open_steps`
 before `create_step`. Duplicates are hard for the owner to clean up.
 
+### Tasks from messages (SMS, WhatsApp, email)
+
+Use `create_step` (never `inbox_add_suggested_task`) when a message asks the owner to do
+something. Only for real actions: FYI messages and promotions never become tasks, and hidden
+(filtered) chats are refused.
+
+- **Title:** action first ("Pay the Arnona bill by 25 Dec", not "Arnona").
+- **Notes:** an English translation of the source text plus whatever is needed to act.
+- **Priority:** p1 = time-sensitive with a real consequence; p2 = important but can wait;
+  p3 = routine.
+- **Due:** set only when the message states or clearly implies a date.
+- **Source:** always pass both `source_conversation_id` and `source_message_id`. They must belong
+  together and be in a chat you can read; otherwise the call fails with "not found".
+- **One task per distinct action:** give each action its own short `action_key` (for example
+  `pay-arnona`). The server keeps one task per message per key. Retries, reworded titles, and
+  even calls made after the task was completed return the existing task with
+  `duplicate: true`, so retrying is safe.
+- **Never copy** verification codes, card, bank, ID or passport numbers. The server redacts
+  them anyway and says so.
+- Keep `push_to_tracker` false. Creating a task sends nothing and doesn't change the inbox.
+- **Alerts are separate:** a p1 task notifies no one. The result includes `source_sent_at` and
+  `alert_eligible` (true only for a fresh p1 that wasn't imported). An alert workflow should
+  alert only when `alert_eligible` is true and `duplicate` is false.
+
 ## 5. Drafts and sending
 
 1. **Draft by default.** `inbox_save_draft_reply` saves a draft; a chat can hold several. On
