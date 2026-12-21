@@ -268,7 +268,7 @@ Use this when the owner asks what is possible, or to suggest a next step.
 | Reply in Hebrew on WhatsApp or email | "Draft a reply in Hebrew and show me the English too" |
 | Reply to a text | "Write me a Hebrew reply to this text": the agent writes it, the owner sends it from the iPhone |
 
-For texts, the owner must first switch the sender's chat to Read only (chat ⋯ menu → AI agents).
+Texts are readable by default; only a chat the owner hid from AI agents is out of reach.
 Always show the English meaning of a Hebrew draft, so the owner knows what is being sent.
 
 ### Do in the NetivOS app
