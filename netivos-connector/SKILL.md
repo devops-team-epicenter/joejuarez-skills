@@ -22,28 +22,33 @@ person and can't be unsent once the undo window has passed. When in doubt, draft
 
 ## 1. Access: what the agent can see
 
-Access is set **per chat** (not per contact) by the owner, in the chat's ⋯ menu → AI agents:
+Agents can read **every chat** of the owner (WhatsApp direct chats and groups, email, Slack,
+meetings, iPhone SMS), with attachments, transcripts and translations, except chats the owner
+chose to hide from AI agents. Sending is the exception and is switched on per chat:
 
-| Level | Agent can read | Agent can send |
+| Level (chat ⋯ menu → AI agents) | Agent can read | Agent can send |
 |---|---|---|
-| Off (default) | No: the chat looks like "not found" | No |
-| Read only | Yes | No (replies become drafts) |
+| Hidden from AI agents | No: the chat looks like "not found" | No |
+| Read only (default for every chat) | Yes | No (replies become drafts) |
 | Read & send | Yes | Yes, WhatsApp and email only, within limits |
 
-- "Not found" for a chat the owner mentioned almost always means it is Off. Don't keep searching
-  or guessing: name the chat and ask the owner to switch it on.
-- Slack, meeting and iPhone SMS chats can only be Off or Read only.
-- Each SMS sender is its own chat and starts Off, so a text from a new sender stays invisible to
-  agents until the owner switches that chat on.
-- Each email thread is its own chat with its own setting; one thread being on says nothing about
-  that person's other threads.
+- "Not found" for a chat the owner mentioned means they hid it from AI agents (or the id is
+  wrong). Don't keep searching or guessing: name the chat and ask.
+- Being able to read everything is not a licence to act on everything. Only act in chats the
+  task is about, and only send where the owner set Read & send.
+- Slack, meeting and iPhone SMS chats can never be Read & send. SMS is receive-only: replies and
+  drafts are refused because the owner answers from their iPhone.
+- Each email thread is its own chat with its own setting.
+- An iPhone SMS chat is named after its linked contact; the number is in `counterpart_number`.
 - A WhatsApp number may exist as a separate chat that isn't linked to the contact (different name
   spelling). Search by name and by number before concluding it is missing.
 
 ## 2. Inbox states
 
 `needs` (Needs you) · `later` · `waiting` · `fyi` · `done` · `hidden`.
-"Hidden" is noise filtered out by the owner's rules; leave it out unless asked.
+"Hidden" is noise filtered out by the owner's rules. `inbox_list` leaves it out unless you pass
+`include_hidden: true`, but those chats can still be read and searched. (This "hidden" state is
+different from a chat hidden from AI agents, which you can't see at all.)
 
 ## 3. Reading
 
