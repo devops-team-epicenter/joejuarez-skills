@@ -89,6 +89,12 @@ never paste them into a message, email, ticket or document. Stored files are del
 days; transcripts and descriptions stay, so "file deleted after 90 days" is expected for old
 media.
 
+**Calendar suggestions:** when a chat agrees on a meeting time, `inbox_get_conversation`
+includes an open calendar suggestion (title, date, time, and whether the date or time is a guess,
+shown with "?"). It is read-only for agents: no tool adds calendar events. Point the owner to the
+"Add to calendar" card in the chat instead, and flag guessed dates or times (another time zone,
+"a Sunday") so they check them.
+
 `need_summary`, `asks` and suggested tasks are AI guesses. Check them against the real messages
 before relying on them, and cite message times when summarising.
 
