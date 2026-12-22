@@ -56,6 +56,10 @@ for skill_md in sorted(root.glob("*/SKILL.md")):
     if lines > MAX_LINES:
         warnings.append(f"{folder}: SKILL.md is {lines} lines; consider moving material into references/")
 
+import subprocess
+if subprocess.run([sys.executable, str(root / "scripts" / "build_index.py"), "--check"]).returncode != 0:
+    errors.append("skills.json is out of date: run python3 scripts/build_index.py")
+
 for w in warnings:
     print("WARN ", w)
 for e in errors:

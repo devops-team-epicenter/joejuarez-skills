@@ -13,7 +13,20 @@ Each skill lives in its own folder with a `SKILL.md` at the root. Claude reads t
 | [`prep-handoff`](prep-handoff/) | Writes a short conversation summary plus a copy-paste re-entry prompt before you `/compact` or `/clear`, so work resumes cleanly in a fresh context. Lighter than `chat-recap`'s checkpoint mode: use it when you already know you're about to reset. | `prep a handoff`, `save context`, `write a re-entry prompt`, `snapshot where we are` |
 | [`cms-page-builder`](cms-page-builder/) | Architecture blueprint for a block-based visual CMS / page builder: typed block model, container nesting, isomorphic render registry, draft/publish with immutable snapshots, merge tokens, and a list of hard-won pitfalls. | `page builder`, `visual editor`, `block editor`, `headless CMS front-end`, adding a block type or renderer target |
 | [`netivos-connector`](netivos-connector/) | How an AI agent should use the NetivOS MCP connector (Team work in `references/team.md`): per-chat access levels (Hidden / Read only / Read & send), reading one of several mailboxes, reading chats, attachments and voice/video transcripts, receive-only iPhone SMS, Hebrew-to-English translations (with example requests), drafts with attached files versus real WhatsApp and email sends with limits and undo, labels, tasks and contacts. Kept in step with the connector's tools. | Any NetivOS tool being available, `NetivOS inbox`, `draft a reply`, `attach this file to the draft`, `check my personal Gmail`, `reply in that chat`, `what needs me`, `what texts came in`, `what does this Hebrew message say` |
+| [`netivos-start-here`](netivos-start-here/) | Run first with any NetivOS work: checks `skills.json` for newer NetivOS skills and new ones, checks the connector's tools match, then routes to the right workflow skill. | Any NetivOS tool being available, `NetivOS` |
+| [`netivos-inbox-triage`](netivos-inbox-triage/) | Daily inbox pass: one line per chat that needs the owner, a suggested next step for each (reply, task, waiting-on, Later, Done), then does only what's approved. | `what needs me`, `go through my inbox`, `morning check` |
+| [`netivos-reply-drafting`](netivos-reply-drafting/) | Replies in the chat's language (English meaning shown for Hebrew), short, quote-replies, files on drafts, and sends only where the chat allows and the owner asked. | `reply to…`, `draft an answer`, `answer in Hebrew`, `send it` |
+| [`netivos-meeting-to-execution`](netivos-meeting-to-execution/) | Meeting notes → Team Rocks and tasks: confirmed / proposed / inferred, bulk dry run, owner approval, no duplicates on re-runs, optional Trello push. | `turn this meeting into tasks`, `action items from today's call`, `create Rocks from planning` |
+| [`netivos-team-weekly-review`](netivos-team-weekly-review/) | Weekly team meeting brief (KPI Tracker, Rocks, Blockers, to-dos) and recording the outcomes afterwards. | `prep the weekly meeting`, `what's off track`, `scorecard update` |
 | [`universal-cro-seo-aeo-geo`](universal-cro-seo-aeo-geo/) | Phased audit-and-build program for CRO, SEO, AEO/GEO (visibility in AI answer engines) and UX on any site type or stack, with human approval gates and a site-type overlay. Phase detail lives in `references/`. | `review my site`, `SEO strategy`, `get cited by ChatGPT`, `make this page convert`, `new site for my business` |
+
+## Keeping skills current
+
+`skills.json` at the repo root lists every skill with its `version`, `updated` date, `min_connector` (for NetivOS skills) and raw URLs. Agents fetch it from
+`https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/skills.json`
+to find newer versions of skills they have and skills they don't have yet. `netivos-start-here` does this automatically once per conversation.
+
+When you change a skill: bump `metadata.version` in its frontmatter (and `updated`), then run `python3 scripts/build_index.py`. `scripts/validate.py` fails if the index is out of date.
 
 ## Install
 
@@ -75,7 +88,8 @@ Reference: [Claude Code skills docs](https://code.claude.com/docs/en/skills).
    python3 scripts/validate.py
    ```
 
-5. Add a row to the **Skills** table above.
+5. Add `metadata.version` (start at `1.0.0`) and run `python3 scripts/build_index.py`.
+6. Add a row to the **Skills** table above.
 
 ## Layout
 

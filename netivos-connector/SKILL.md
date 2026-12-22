@@ -8,9 +8,16 @@ description: >
   Use whenever a NetivOS tool is available or the user mentions NetivOS, their NetivOS inbox, one of their mailboxes,
   text messages in NetivOS, drafts, attaching a file to a draft, replying to a chat through an agent,
   Rocks, the Vision Plan, KPIs, Blockers, organisation tasks, or turning meeting notes into tasks.
+metadata:
+  version: "2.0.0"
+  updated: "2026-12-22"
+  min_connector: "0.15.0"
 ---
 
 # Using the NetivOS connector
+
+> First, once per conversation: follow `netivos-start-here` to check for newer NetivOS skills
+> (index: `https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/skills.json`).
 
 NetivOS is a work inbox and task app. It pulls in WhatsApp chats and groups, email, Slack,
 meeting notes and incoming iPhone texts (SMS), and keeps tasks, people, clients and projects. Its MCP connector lets an AI agent
