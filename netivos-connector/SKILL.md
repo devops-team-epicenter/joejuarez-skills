@@ -43,6 +43,18 @@ chose to hide from AI agents. Sending is the exception and is switched on per ch
 - A WhatsApp number may exist as a separate chat that isn't linked to the contact (different name
   spelling). Search by name and by number before concluding it is missing.
 
+### Several mailboxes
+
+The owner can have several email accounts, for example a work address and a personal Gmail.
+- Every email conversation and search hit reports its mailbox in `account`.
+- When the owner means one mailbox ("my personal Gmail"), pass that address as `account` to
+  `inbox_list` or `inbox_search`. With `state: "all"`, `inbox_list` covers every state.
+- An unknown address is answered with the list of connected mailboxes.
+- A newly connected mailbox loads its newest mail first. Mail from its first read waits for
+  sorting outside Needs you, so use `account` or `state: "all"` (or `inbox_search`, which always
+  finds it). While loading, replies say how far back the mailbox is loaded; treat anything older
+  as not loaded yet, not as missing.
+
 ## 2. Inbox states
 
 `needs` (Needs you) · `waiting` · `fyi` · `done` · `snoozed` · `hidden`. `inbox_list` also takes
@@ -233,6 +245,17 @@ something. Only for real actions: FYI messages and promotions never become tasks
   alert only when `alert_eligible` is true and `duplicate` is false.
 
 ## 5. Drafts and sending
+
+**Files on drafts.** `inbox_save_draft_reply` can carry up to 5 files (15 MB in total) on a
+WhatsApp or email draft:
+- files the user gave you in this conversation go in `attachments`;
+- files already in NetivOS go in `attach_media_ids` (ids from `list_media`).
+
+Allowed types are images, video, audio, PDF, Word, Excel, PowerPoint, plain text and CSV. Any
+other type is refused and then nothing is saved. Every reply lists the files attached (or says
+"No files attached."). If a file you were given is missing from that list, it didn't arrive, so
+call again with it. Nothing is sent by saving: the owner reviews and sends. Agents can't send
+files, because `inbox_send_reply` is text only.
 
 1. **Draft by default.** `inbox_save_draft_reply` saves a draft; a chat can hold several. On
    WhatsApp, pass `reply_to_message_id` to make it a quote-reply to that message, which reads
