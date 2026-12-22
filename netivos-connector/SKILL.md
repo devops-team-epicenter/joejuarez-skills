@@ -302,7 +302,7 @@ language and keep WhatsApp replies short.
 
 1. `inbox_list` → group what needs the owner by chat.
 2. For each chat: one line on what they want, with the message time.
-3. Suggest one next step per chat: reply (offer a draft; for SMS, text to send from the phone), Later, Done, or create a task.
+3. Suggest one next step per chat: reply (offer a draft; for SMS, text to send from the phone), Snoozed, Done, or create a task.
 4. Do only what the owner approves: drafts first, sends only in Read & send chats.
 
 ## 8. What the owner can do with SMS and Hebrew
