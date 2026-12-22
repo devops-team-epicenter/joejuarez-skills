@@ -1,11 +1,13 @@
 ---
 name: netivos-connector
 description: >
-  How to use the NetivOS MCP connector safely: reading the owner's inbox (WhatsApp, email,
+  How to use the NetivOS MCP connector safely: Team work (Rocks, Scorecard, Blockers, organisation
+  projects, meeting-to-tasks) and reading the owner's inbox (WhatsApp, email,
   Slack, meetings, receive-only iPhone SMS), attachments and voice/video transcripts, per-chat agent access levels,
   several mailboxes, Hebrew-to-English translations, drafts with attached files versus real sends, labels, tasks and contacts.
   Use whenever a NetivOS tool is available or the user mentions NetivOS, their NetivOS inbox, one of their mailboxes,
-  text messages in NetivOS, drafts, attaching a file to a draft, or replying to a chat through an agent.
+  text messages in NetivOS, drafts, attaching a file to a draft, replying to a chat through an agent,
+  Rocks, the Vision Plan, KPIs, Blockers, organisation tasks, or turning meeting notes into tasks.
 ---
 
 # Using the NetivOS connector
@@ -312,6 +314,14 @@ agents cannot send files: `inbox_send_reply` is text only.
 **Before sending:** show the owner the exact text, the chat and (for email) who will receive it,
 and wait for their OK unless they clearly told you to send that message. Match the chat's
 language and keep WhatsApp replies short.
+
+## Team (organisation) work: Rocks, Scorecard, Blockers, projects, meetings
+
+The connector also covers the Team side: organisations, the Vision Plan, Rocks, the KPI
+Tracker, Blockers, the Role Map, coaching, organisation projects and tasks, bulk creation from
+meeting notes (dry run first) and Trello/Linear pushes. Before using any of these tools, read
+`references/team.md`. It has the tool list, the rules for not mixing personal and organisation
+items, and the meeting-to-execution steps.
 
 ## 6. When a tool reports a problem
 
