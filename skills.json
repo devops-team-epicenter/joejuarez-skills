@@ -1,0 +1,119 @@
+{
+  "repo": "devops-team-epicenter/joejuarez-skills",
+  "index_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/skills.json",
+  "skills": [
+    {
+      "name": "chat-recap",
+      "version": "1.0.0",
+      "updated": "",
+      "description": "Restore orientation in a branching conversation, reconstruct thread statuses, surface open decisions, and let the user choose what to work on next. Also assess context efficiency, reduce redundant recaps, and prepare checkpoints for compaction or a fresh session when appropriate. Trigger on \"Chat-Recap\", \"recap this chat\", \"where were we\", \"what's still open\", \"help me refocus\", or similar requests.",
+      "path": "chat-recap",
+      "skill_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/chat-recap/SKILL.md"
+    },
+    {
+      "name": "cms-page-builder",
+      "version": "1.0.0",
+      "updated": "",
+      "description": "Design and build a block-based visual CMS for editing a project's front-end pages — a drag-to-canvas page builder with a typed block model, container nesting, live preview, draft/publish versioning with immutable published snapshots, merge-token/data binding, and an isomorphic block-render registry. Use when a project needs non-developers (or an LLM) to visually create and edit website/landing/marketing pages, when adding a \"page builder\", \"visual editor\", \"content editor\", \"block editor\", or \"headless CMS front-end\", or when extending an existing builder with a new block type, a new renderer target (web / PDF / email), or a publish workflow.",
+      "path": "cms-page-builder",
+      "skill_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/cms-page-builder/SKILL.md"
+    },
+    {
+      "name": "netivos-connector",
+      "version": "2.0.0",
+      "updated": "2026-12-22",
+      "description": "How to use the NetivOS MCP connector safely: Team work (Rocks, Scorecard, Blockers, organisation projects, meeting-to-tasks) and reading the owner's inbox (WhatsApp, email, Slack, meetings, receive-only iPhone SMS), attachments and voice/video transcripts, per-chat agent access levels, several mailboxes, Hebrew-to-English translations, drafts with attached files versus real sends, labels, tasks and contacts. Use whenever a NetivOS tool is available or the user mentions NetivOS, their NetivOS inbox, one of their mailboxes, text messages in NetivOS, drafts, attaching a file to a draft, replying to a chat through an agent, Rocks, the Vision Plan, KPIs, Blockers, organisation tasks, or turning meeting notes into tasks.",
+      "path": "netivos-connector",
+      "skill_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/netivos-connector/SKILL.md",
+      "min_connector": "0.15.0",
+      "references": [
+        "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/netivos-connector/references/team.md"
+      ]
+    },
+    {
+      "name": "netivos-inbox-triage",
+      "version": "1.0.0",
+      "updated": "2026-12-22",
+      "description": "Daily NetivOS inbox triage for the owner: find what needs them across WhatsApp, email, SMS and Slack, summarise each chat in one line, and propose the next step (reply draft, task, waiting-on, Later, Done). Use for \"what needs me\", \"go through my inbox\", \"morning check\", \"clear Needs you\".",
+      "path": "netivos-inbox-triage",
+      "skill_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/netivos-inbox-triage/SKILL.md",
+      "min_connector": "0.15.0"
+    },
+    {
+      "name": "netivos-meeting-to-execution",
+      "version": "1.0.0",
+      "updated": "2026-12-22",
+      "description": "Turn meeting notes or a transcript (Fathom, Granola, pasted text) into NetivOS Team Rocks and tasks: find the organisation, match existing work, mark each item confirmed / proposed / inferred, dry-run in bulk, then create only what the owner approves, with no duplicates on re-runs. Use for \"turn this meeting into tasks\", \"create Rocks from the planning session\", \"action items from today's call\".",
+      "path": "netivos-meeting-to-execution",
+      "skill_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/netivos-meeting-to-execution/SKILL.md",
+      "min_connector": "0.15.0"
+    },
+    {
+      "name": "netivos-reply-drafting",
+      "version": "1.0.0",
+      "updated": "2026-12-22",
+      "description": "Write replies in NetivOS chats (WhatsApp, email) the way the owner would: in the chat's language (often Hebrew or English), short, as a quote-reply when it helps, with files attached when asked, and sent only where the owner allows. Use for \"reply to…\", \"draft an answer\", \"answer in Hebrew\", \"send it\".",
+      "path": "netivos-reply-drafting",
+      "skill_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/netivos-reply-drafting/SKILL.md",
+      "min_connector": "0.15.0"
+    },
+    {
+      "name": "netivos-start-here",
+      "version": "1.0.0",
+      "updated": "2026-12-22",
+      "description": "Run this first whenever NetivOS tools are available or the user mentions NetivOS. It checks the public skills repo for the newest version of every NetivOS skill, finds skills you don't have yet, checks that the connector's tools match, then routes to the right workflow skill (inbox triage, replies, meeting to tasks, weekly team review).",
+      "path": "netivos-start-here",
+      "skill_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/netivos-start-here/SKILL.md",
+      "min_connector": "0.15.0"
+    },
+    {
+      "name": "netivos-team-weekly-review",
+      "version": "1.0.0",
+      "updated": "2026-12-22",
+      "description": "Prepare and follow up the weekly NetivOS team meeting: KPI Tracker (Scorecard) numbers and off-track metrics, Rock status, open Blockers to solve, and team to-dos due, as one short brief; afterwards record new numbers, solved Blockers and to-dos. Use for \"prep the weekly meeting\", \"team review\", \"scorecard update\", \"what's off track\".",
+      "path": "netivos-team-weekly-review",
+      "skill_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/netivos-team-weekly-review/SKILL.md",
+      "min_connector": "0.15.0"
+    },
+    {
+      "name": "prep-handoff",
+      "version": "1.0.0",
+      "updated": "",
+      "description": "Write a handoff before the context is cleared or condensed. Produces a short conversation summary plus a copy-paste re-entry prompt so work resumes cleanly in a fresh context. Use when the user asks to prep a handoff, save context, write a re-entry or resume prompt, snapshot where we are, or says they are about to clear or shrink the chat.",
+      "path": "prep-handoff",
+      "skill_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/prep-handoff/SKILL.md"
+    },
+    {
+      "name": "tracking-linear",
+      "version": "1.0.0",
+      "updated": "",
+      "description": "Activate with --linear to find or create the matching Linear issue, classify the work, track implementation, link every PR to a ticket, document changes in plain language, and reconcile merge, deployment, and QA status using verified evidence.",
+      "path": "tracking-linear",
+      "skill_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/tracking-linear/SKILL.md",
+      "references": [
+        "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/tracking-linear/references/release-and-qa.md"
+      ]
+    },
+    {
+      "name": "universal-cro-seo-aeo-geo",
+      "version": "1.0.0",
+      "updated": "",
+      "description": "Full-lifecycle website operating system: audit + phased build for CRO, SEO, AEO/GEO (AI answer-engine visibility), and UX on any site type or stack. Use this skill whenever the user starts a website project, asks for a site audit, wants to rank in Google, get cited by ChatGPT/Claude/Perplexity/ Gemini/AI Overviews, improve conversion rates, add schema/JSON-LD or llms.txt, build landing pages, plan content clusters, or says anything like \"review my site\", \"why aren't we getting leads\", \"SEO strategy\", \"make this page convert\", or \"new site for my business\" — even if they don't name SEO/CRO explicitly.",
+      "path": "universal-cro-seo-aeo-geo",
+      "skill_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/universal-cro-seo-aeo-geo/SKILL.md",
+      "references": [
+        "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/universal-cro-seo-aeo-geo/references/attribution-and-changelog.md",
+        "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/universal-cro-seo-aeo-geo/references/guardrails.md",
+        "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/universal-cro-seo-aeo-geo/references/phase-0-audit.md",
+        "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/universal-cro-seo-aeo-geo/references/phase-1-foundations.md",
+        "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/universal-cro-seo-aeo-geo/references/phase-2-aeo-content-engine.md",
+        "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/universal-cro-seo-aeo-geo/references/phase-3-ux-cro.md",
+        "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/universal-cro-seo-aeo-geo/references/phase-4-content-expansion.md",
+        "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/universal-cro-seo-aeo-geo/references/phase-5-admin-panel.md",
+        "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/universal-cro-seo-aeo-geo/references/phase-6-offsite.md",
+        "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/universal-cro-seo-aeo-geo/references/phase-7-sop.md",
+        "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/universal-cro-seo-aeo-geo/references/worked-example-local-service.md"
+      ]
+    }
+  ]
+}
