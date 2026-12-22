@@ -3,9 +3,9 @@ name: netivos-connector
 description: >
   How to use the NetivOS MCP connector safely: reading the owner's inbox (WhatsApp, email,
   Slack, meetings, receive-only iPhone SMS), attachments and voice/video transcripts, per-chat agent access levels,
-  Hebrew-to-English translations, drafts versus real sends, labels, tasks and contacts. Use whenever a NetivOS tool is
-  available or the user mentions NetivOS, their NetivOS inbox, text messages in NetivOS,
-  drafts, or replying to a chat through an agent.
+  several mailboxes, Hebrew-to-English translations, drafts with attached files versus real sends, labels, tasks and contacts.
+  Use whenever a NetivOS tool is available or the user mentions NetivOS, their NetivOS inbox, one of their mailboxes,
+  text messages in NetivOS, drafts, attaching a file to a draft, or replying to a chat through an agent.
 ---
 
 # Using the NetivOS connector
@@ -45,7 +45,8 @@ chose to hide from AI agents. Sending is the exception and is switched on per ch
 
 ## 2. Inbox states
 
-`needs` (Needs you) · `later` · `waiting` · `fyi` · `done` · `hidden`.
+`needs` (Needs you) · `waiting` · `fyi` · `done` · `snoozed` · `hidden`. `inbox_list` also takes
+`state: "all"`: every state at once except hidden.
 "Hidden" is noise filtered out by the owner's rules. `inbox_list` leaves it out unless you pass
 `include_hidden: true`, but those chats can still be read and searched. (This "hidden" state is
 different from a chat hidden from AI agents, which you can't see at all.)
@@ -56,6 +57,7 @@ different from a chat hidden from AI agents, which you can't see at all.)
 |---|---|
 | What needs the owner now | `inbox_list` (Needs you by default) |
 | Find something across sources | `inbox_search` |
+| Read one mailbox ("my personal Gmail") | `inbox_list` or `inbox_search` with `account: "<address>"`; add `state: "all"` to `inbox_list` |
 | One conversation with context | `inbox_get_conversation` (page back with `before`) |
 | Find a WhatsApp chat or group by name | `list_conversations` (WhatsApp only) |
 | Find iPhone texts | `inbox_list` or `inbox_search` with `source: "sms"` |
@@ -97,6 +99,24 @@ shown with "?"). It is read-only for agents: no tool adds calendar events. Point
 
 `need_summary`, `asks` and suggested tasks are AI guesses. Check them against the real messages
 before relying on them, and cite message times when summarising.
+
+### Several mailboxes (`account`)
+
+The owner can connect several email accounts, for example a work address and a personal Gmail. New
+accounts are covered automatically; nothing in the connector has to change.
+
+- Every email conversation and search hit says which mailbox it belongs to in `account`.
+- When the owner names one mailbox, pass its address as `account`. Without it you get all of them
+  mixed together, newest first. It only works for email.
+- **Don't know the address?** List email conversations and read their `account` values. An unknown
+  address returns an error that lists the connected mailboxes.
+- **Use `state: "all"` to check a mailbox.** The default is Needs you only, so "nothing there" is
+  not the same as "no mail".
+- **A new mailbox loads newest mail first,** then the last 30 days in batches. While that runs, the
+  reply says how far back it has got. Treat anything older as not loaded yet, never as missing.
+- Mail from that first load waits outside Needs you until it is sorted. `account`,
+  `state: "all"` and `inbox_search` still find it.
+- An empty result may also say the mailbox is paused or needs reconnecting. Tell the owner.
 
 ### iPhone SMS (`source: "sms"`)
 
@@ -217,6 +237,7 @@ something. Only for real actions: FYI messages and promotions never become tasks
 1. **Draft by default.** `inbox_save_draft_reply` saves a draft; a chat can hold several. On
    WhatsApp, pass `reply_to_message_id` to make it a quote-reply to that message, which reads
    better in busy groups. On email it is ignored: replies always answer the latest message.
+   A draft can also carry files: see "Files on drafts" below.
 2. **Sending.** `inbox_send_reply` really sends only when all of these hold:
    - the owner turned on agent sending (Settings → Assistant);
    - that chat is set to Read & send;
@@ -226,16 +247,44 @@ something. Only for real actions: FYI messages and promotions never become tasks
    The message then waits in a short undo window. Check it with `inbox_get_send_status`.
 3. **Email specifics.** The reply goes into the existing thread, as plain text, to everyone on
    the latest message minus the owner. You cannot add or change recipients, CC or BCC, change
-   the subject, or attach files. No signature is added. Body limit 20,000 characters
+   the subject, or attach files (save a draft with files instead). No signature is added. Body limit 20,000 characters
    (WhatsApp: 4,000).
 4. **Otherwise** it saves a draft and returns `sent: false` with a reason. **Don't retry.** Tell
    the owner the reason and leave the draft for them.
-5. `inbox_list_drafts` lists drafts. `inbox_delete_draft` permanently deletes one, and it can't
+5. `inbox_list_drafts` lists drafts. `inbox_delete_draft` permanently deletes one, with its files, and it can't
    be undone. Only delete drafts you made or that the owner asked you to remove. After a
    successful send, delete the matching draft so it isn't sent twice.
 6. iPhone SMS chats take neither sends nor drafts (see "iPhone SMS" in §3).
 7. Nothing else sends WhatsApp, email or Slack, notifies anyone or deletes data. The only
    deletions are one label link and one draft.
+
+### Files on drafts
+
+`inbox_save_draft_reply` can attach files to a WhatsApp or email draft. The owner opens the chat in
+NetivOS, chooses **Use draft**, checks the text and files, and sends. **Saving never sends**, and
+agents cannot send files: `inbox_send_reply` is text only.
+
+| The file is | Use |
+|---|---|
+| Attached by the user in the ChatGPT conversation (or made there) | `attachments`: ChatGPT fills in the file object. Never invent a link or a file id |
+| Already in NetivOS (a photo, PDF or voice note from any chat you can read) | `attach_media_ids`: `media_id` values from `list_media`. Works for any agent |
+
+- **Limits:** up to 5 files and 15 MB in total per draft, both inputs together.
+- **Allowed:** images, video, audio, PDF, Word, Excel, PowerPoint, plain text and CSV. Web pages,
+  SVG, programs, scripts, archives and macro-enabled Office files are refused. The content is
+  checked, so renaming a file doesn't help.
+- **All or nothing:** if one file is refused, nothing is saved. The error names the file and why.
+- **Always read the reply.** It lists the attached files or says "No files attached." ChatGPT
+  sometimes drops the file from a call. If a file is missing, delete that draft and save again with
+  the file. Never tell the owner a file is attached unless the reply lists it.
+- The text may be empty when there is at least one file. On WhatsApp the text becomes the caption
+  of the first file.
+- `inbox_list_drafts` shows each draft's files.
+- Slack, meeting and iPhone SMS chats don't take files.
+- **Agents other than ChatGPT** can't hand over a file from their own conversation yet. Use a file
+  that is already in NetivOS, or save the text and ask the owner to add the file.
+- Check that the file suits the recipient. Don't move a file from one person's chat into another's
+  unless the owner asked for that.
 
 **Before sending:** show the owner the exact text, the chat and (for email) who will receive it,
 and wait for their OK unless they clearly told you to send that message. Match the chat's
@@ -245,7 +294,7 @@ language and keep WhatsApp replies short.
 
 - Show the owner the error text. Never invent what the data "probably" said.
 - If a tool you expect is missing (for example, `media_status` or newer draft, video or email tools), or
-  `source: "sms"` is rejected, the client has an old tool list cached. Ask the owner to refresh or re-add the connector after a NetivOS
+  `source: "sms"`, `account`, `attachments` or `attach_media_ids` is missing or rejected, the client has an old tool list cached. Ask the owner to refresh or re-add the connector after a NetivOS
   publish.
 - Never ask for, print or store passwords, API keys or tokens.
 
