@@ -5,9 +5,9 @@ description: >
   Hebrew or English), short, as a quote-reply when it helps, with files attached when asked, and sent only
   where the owner allows. Use for "reply to…", "draft an answer", "answer in Hebrew", "send it".
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-22"
-  min_connector: "0.15.0"
+  version: "1.1.0"
+  updated: "2026-12-23"
+  min_connector: "0.16.0"
 ---
 
 # NetivOS reply drafting
@@ -47,8 +47,12 @@ files.
    limits, and as text only (no files: a draft with files is sent by the owner from NetivOS).
 3. It waits in a short undo window. Check `inbox_get_send_status`, then delete the matching draft
    with `inbox_delete_draft` so it can't be sent twice.
-4. If the reply is `sent: false`, don't retry. Tell the owner the reason; the draft is kept.
-5. iPhone SMS can't be replied to from NetivOS. Write the text for the owner to send from their
+4. If the chat is Read only and the owner wants it sent, don't tell them to go change the
+   setting: ask with `request_send_access` (short reason, no message content). They approve or
+   deny from a push notification. Check `get_send_access_request` before sending. Details in
+   `netivos-connector` → "Asking for Read & send".
+5. If the reply is `sent: false`, don't retry. Tell the owner the reason; the draft is kept.
+6. iPhone SMS can't be replied to from NetivOS. Write the text for the owner to send from their
    phone.
 
 ## 4. Don'ts

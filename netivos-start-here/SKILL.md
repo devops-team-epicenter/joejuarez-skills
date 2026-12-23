@@ -6,9 +6,9 @@ description: >
   connector's tools match, then routes to the right workflow skill (inbox triage, replies, meeting to tasks,
   weekly team review).
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-22"
-  min_connector: "0.15.0"
+  version: "1.0.1"
+  updated: "2026-12-23"
+  min_connector: "0.16.0"
 ---
 
 # NetivOS: start here
