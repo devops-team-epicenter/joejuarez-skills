@@ -9,8 +9,8 @@ description: >
   text messages in NetivOS, drafts, attaching a file to a draft, replying to a chat through an agent,
   Rocks, the Vision Plan, KPIs, Blockers, organisation tasks, or turning meeting notes into tasks.
 metadata:
-  version: "2.1.0"
-  updated: "2026-12-23"
+  version: "2.1.1"
+  updated: "2026-12-24"
   min_connector: "0.16.0"
 ---
 
@@ -303,6 +303,10 @@ without them opening NetivOS:
    undo window still apply). Denied or expired → leave the draft and tell the owner.
    If the owner changes the chat by hand instead, the request settles itself (Read & send →
    approved, Hide from agents → cancelled).
+
+If `request_send_access` isn't in your tool list, your client has an old copy of the tools: see
+`netivos-start-here` → "When a tool is missing". Don't fall back to telling the owner to change
+the setting by hand without saying the refresh would fix it.
 
 `inbox_list` and `inbox_get_conversation` report each chat's `agent_access` (`read` or `send`)
 and `send_request_pending`, so check those before asking.

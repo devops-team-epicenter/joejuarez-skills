@@ -20,8 +20,8 @@
     },
     {
       "name": "netivos-connector",
-      "version": "2.1.0",
-      "updated": "2026-12-23",
+      "version": "2.1.1",
+      "updated": "2026-12-24",
       "description": "How to use the NetivOS MCP connector safely: Team work (Rocks, Scorecard, Blockers, organisation projects, meeting-to-tasks) and reading the owner's inbox (WhatsApp, email, Slack, meetings, receive-only iPhone SMS), attachments and voice/video transcripts, per-chat agent access levels, several mailboxes, Hebrew-to-English translations, drafts with attached files versus real sends, labels, tasks and contacts. Use whenever a NetivOS tool is available or the user mentions NetivOS, their NetivOS inbox, one of their mailboxes, text messages in NetivOS, drafts, attaching a file to a draft, replying to a chat through an agent, Rocks, the Vision Plan, KPIs, Blockers, organisation tasks, or turning meeting notes into tasks.",
       "path": "netivos-connector",
       "skill_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/netivos-connector/SKILL.md",
@@ -59,8 +59,8 @@
     },
     {
       "name": "netivos-start-here",
-      "version": "1.0.1",
-      "updated": "2026-12-23",
+      "version": "1.1.0",
+      "updated": "2026-12-24",
       "description": "Run this first whenever NetivOS tools are available or the user mentions NetivOS. It checks the public skills repo for the newest version of every NetivOS skill, finds skills you don't have yet, checks that the connector's tools match, then routes to the right workflow skill (inbox triage, replies, meeting to tasks, weekly team review).",
       "path": "netivos-start-here",
       "skill_url": "https://raw.githubusercontent.com/devops-team-epicenter/joejuarez-skills/main/netivos-start-here/SKILL.md",

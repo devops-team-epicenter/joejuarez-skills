@@ -6,8 +6,8 @@ description: >
   connector's tools match, then routes to the right workflow skill (inbox triage, replies, meeting to tasks,
   weekly team review).
 metadata:
-  version: "1.0.1"
-  updated: "2026-12-23"
+  version: "1.1.0"
+  updated: "2026-12-24"
   min_connector: "0.16.0"
 ---
 
@@ -54,6 +54,24 @@ Compare the tools you actually have with what the skills expect:
   connector: in ChatGPT, connector settings → Refresh; in Claude or Amp, reconnect or start a new
   chat. Then continue with what you have.
 - Never pretend a missing tool worked.
+
+### When a tool is missing: how each client picks up new tools
+
+The connector's tool list is read when the client connects, then kept. A new connector version
+reaches the server immediately, but the client keeps its old list until it re-reads it. A sign
+of this: results show new fields (for example `agent_access`, `send_request_pending`) but the
+matching new tools (`request_send_access`, `get_send_access_request`) are not in your list.
+
+- **ChatGPT (developer mode app):** Settings → Apps → the NetivOS app → **Refresh**. This re-reads
+  tools, descriptions and the server's instructions. Check the new tools are listed and switched
+  on in that page, then start a **new chat**: older chats can keep the old tool list. On a
+  Business/Enterprise workspace, an admin may need to refresh or publish the updated app before
+  members get it.
+- **Claude:** Settings → Connectors → NetivOS → disconnect and reconnect, or start a new chat.
+- **Other MCP clients (Amp, Cursor…):** reload the MCP server or restart the client.
+
+Tell the owner exactly which step applies, then continue with the tools you have (for sending,
+save a draft) until they've done it.
 
 ## 3. Route to the right skill
 
