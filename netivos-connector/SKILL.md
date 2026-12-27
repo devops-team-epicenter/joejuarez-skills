@@ -9,9 +9,9 @@ description: >
   text messages in NetivOS, drafts, attaching a file to a draft, replying to a chat through an agent,
   Rocks, the Vision Plan, KPIs, Blockers, organisation tasks, or turning meeting notes into tasks.
 metadata:
-  version: "2.1.1"
-  updated: "2026-12-24"
-  min_connector: "0.16.0"
+  version: "2.2.0"
+  updated: "2026-12-27"
+  min_connector: "0.20.0"
 ---
 
 # Using the NetivOS connector
@@ -285,6 +285,26 @@ files, because `inbox_send_reply` is text only.
    (WhatsApp: 4,000).
 4. **Otherwise** it saves a draft and returns `sent: false` with a reason. **Don't retry.** Tell
    the owner the reason and leave the draft for them.
+
+### New messages (compose)
+
+When the owner asks you to write a NEW email (new thread) or a new WhatsApp message to a person:
+
+1. `compose_message` with `channel` (`email` or `whatsapp`).
+   - Email: `account` (which mailbox sends it), `to` (1–10), optional `cc`, `subject` and `body`, plus files (up to 5, 15 MB).
+   - WhatsApp: `to` is a contact id from `find_person` or a phone number in +country format. Text only, up to 2,000 characters.
+   It saves a draft (also a Gmail draft for Google mailboxes) and flags any `new_recipient`.
+   It refuses card or bank account numbers, passwords and one-time codes. The owner adds those themselves.
+2. Show the owner the draft: from, to, cc, subject, text, files and new recipients. Change it with `update_compose_draft`, remove it with `delete_compose_draft`, list drafts with `list_compose_drafts`.
+3. Send only when the owner asks. Sending follows the chat's own setting:
+   - `send_composed` sends directly only when:
+     - WhatsApp: the person's existing direct chat is Read & send.
+     - Email: every To and Cc recipient already has a Read & send email thread in that mailbox and none is hidden.
+     The undo window and the limits still apply.
+   - Otherwise, including any new recipient or new number, use `request_send_composed` with a short reason. The owner sees the whole message on their phone and approves or denies it. Check the result with `get_send_composed_request`.
+   - Editing the draft after asking cancels the request.
+   - For WhatsApp groups, reply in the group's chat with `inbox_send_reply`. A new message can't be addressed to a group.
+4. Never pick recipients the owner didn't name or confirm. Never put banking details in a message.
 
 ### Asking for Read & send
 
