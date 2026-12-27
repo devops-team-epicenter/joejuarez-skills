@@ -5,9 +5,9 @@ description: >
   Hebrew or English), short, as a quote-reply when it helps, with files attached when asked, and sent only
   where the owner allows. Use for "reply to…", "draft an answer", "answer in Hebrew", "send it".
 metadata:
-  version: "1.1.0"
-  updated: "2026-12-23"
-  min_connector: "0.16.0"
+  version: "1.2.0"
+  updated: "2026-12-27"
+  min_connector: "0.20.0"
 ---
 
 # NetivOS reply drafting
@@ -54,6 +54,10 @@ files.
 5. If the reply is `sent: false`, don't retry. Tell the owner the reason; the draft is kept.
 6. iPhone SMS can't be replied to from NetivOS. Write the text for the owner to send from their
    phone.
+
+## 3b. A brand-new message (no existing thread)
+
+Use `compose_message` (email or WhatsApp), show the owner the draft, then send with `send_composed`. If the chat setting doesn't allow sending, use `request_send_composed` for the owner's approval. Details: `netivos-connector` → "New messages (compose)".
 
 ## 4. Don'ts
 

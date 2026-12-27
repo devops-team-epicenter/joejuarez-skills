@@ -6,9 +6,9 @@ description: >
   connector's tools match, then routes to the right workflow skill (inbox triage, replies, meeting to tasks,
   weekly team review).
 metadata:
-  version: "1.1.0"
-  updated: "2026-12-24"
-  min_connector: "0.16.0"
+  version: "1.1.1"
+  updated: "2026-12-27"
+  min_connector: "0.20.0"
 ---
 
 # NetivOS: start here
@@ -78,7 +78,7 @@ save a draft) until they've done it.
 | The user wants… | Use |
 |---|---|
 | "What needs me?", clear the inbox, morning check | `netivos-inbox-triage` |
-| Write or send a reply, in any language, with files | `netivos-reply-drafting` |
+| Write or send a reply, or a brand-new email/WhatsApp message | `netivos-reply-drafting` |
 | Turn meeting notes (Fathom, Granola, a transcript) into Rocks and tasks | `netivos-meeting-to-execution` |
 | Weekly team meeting prep: Scorecard, Rocks, Blockers, to-dos | `netivos-team-weekly-review` |
 | Anything else, or the rules themselves (access, sending limits, tools) | `netivos-connector` |
